@@ -1,5 +1,5 @@
 {
-  "name": "Katalog Motor App",
+  "name": "Katalog Motor",
   "short_name": "MotoWiki",
   "start_url": "index.html",
   "display": "standalone",
@@ -8,12 +8,12 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3097/3097003.png",
+      "src": "https://ui-avatars.com/api/?name=KM&background=ff3b30&color=fff&size=192&rounded=true&bold=true",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3097/3097003.png",
+      "src": "https://ui-avatars.com/api/?name=KM&background=ff3b30&color=fff&size=512&rounded=true&bold=true",
       "sizes": "512x512",
       "type": "image/png"
     }

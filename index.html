@@ -4,40 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Motor</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="style.css?v=2">
+    
     <link rel="manifest" href="manifest.json">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
     <div id="page-home" class="page active">
         <h4 class="fw-bold mb-3 ms-1">Katalog Motor 🏍️</h4>
         <div class="row g-2">
-            <div class="col-6" onclick="loadCategory('Category:Honda_motorcycles', 'Honda')">
+            <div class="col-6" onclick="loadCategory('Honda', 'Honda')">
                 <div class="brand-card">
                     <img src="https://logo.clearbit.com/honda.com" class="brand-logo" onerror="this.src='https://via.placeholder.com/60?text=H'">
                     <span class="fw-bold small">Honda</span>
                 </div>
             </div>
-            <div class="col-6" onclick="loadCategory('Category:Yamaha_motorcycles', 'Yamaha')">
+            <div class="col-6" onclick="loadCategory('Yamaha', 'Yamaha')">
                 <div class="brand-card">
                     <img src="https://logo.clearbit.com/yamaha-motor.com" class="brand-logo" onerror="this.src='https://via.placeholder.com/60?text=Y'">
                     <span class="fw-bold small">Yamaha</span>
                 </div>
             </div>
-            <div class="col-6" onclick="loadCategory('Category:Kawasaki_motorcycles', 'Kawasaki')">
+            <div class="col-6" onclick="loadCategory('Kawasaki', 'Kawasaki')">
                 <div class="brand-card">
                     <img src="https://logo.clearbit.com/kawasaki.com" class="brand-logo" onerror="this.src='https://via.placeholder.com/60?text=K'">
                     <span class="fw-bold small">Kawasaki</span>
                 </div>
             </div>
-            <div class="col-6" onclick="loadCategory('Category:Suzuki_motorcycles', 'Suzuki')">
+            <div class="col-6" onclick="loadCategory('Suzuki', 'Suzuki')">
                 <div class="brand-card">
                     <img src="https://logo.clearbit.com/suzuki.com" class="brand-logo" onerror="this.src='https://via.placeholder.com/60?text=S'">
                     <span class="fw-bold small">Suzuki</span>
                 </div>
             </div>
-            <div class="col-12" onclick="loadCategory('Category:Ducati_motorcycles', 'Ducati')">
+            <div class="col-12" onclick="loadCategory('Ducati', 'Ducati')">
                 <div class="brand-card">
                     <img src="https://logo.clearbit.com/ducati.com" class="brand-logo" onerror="this.src='https://via.placeholder.com/60?text=D'">
                     <span class="fw-bold small">Ducati</span>
@@ -54,7 +59,7 @@
         
         <div id="loading" class="text-center mt-5" style="display:none">
             <div class="spinner-border text-danger spinner-border-sm" role="status"></div>
-            <p class="text-muted small mt-2">Mencari data lengkap...</p>
+            <p class="text-muted small mt-2">Mengambil data database...</p>
         </div>
 
         <div id="list-container" class="row g-2"></div>
@@ -64,19 +69,29 @@
         <button class="btn btn-sm btn-light rounded-circle mb-3 shadow-sm" onclick="showPage('page-list')">⬅</button>
         
         <div class="card border-0 shadow-sm p-3">
-            <div class="detail-img-container">
-                <img id="det-img" src="" class="detail-img">
-            </div>
-            
-            <h4 id="det-title" class="fw-bold mb-2">Judul Motor</h4>
-            <span class="badge bg-secondary mb-3 w-auto align-self-start">Wikipedia Data</span>
-            
-            <p id="det-desc" class="text-secondary small" style="line-height: 1.6; text-align: justify;">Deskripsi...</p>
-            
-            <div class="d-grid gap-2 mt-3">
-                <button id="btn-fav" class="btn btn-fav-custom w-100" onclick="toggleFavorite()">
-                    ❤ Simpan ke Favorit
-                </button>
+            <div class="row align-items-center">
+                
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="detail-img-container">
+                        <img id="det-img" src="" class="detail-img">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <h4 id="det-title" class="fw-bold mb-2">Judul Motor</h4>
+                    <span class="badge bg-secondary mb-3 w-auto">Database Data</span>
+                    
+                    <div id="det-desc" class="text-secondary small">
+                        Deskripsi...
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button id="btn-fav" class="btn btn-fav-custom w-100" onclick="toggleFavorite()">
+                            ❤ Simpan ke Favorit
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -91,7 +106,6 @@
             <img src="https://ui-avatars.com/api/?name=Gerhad+Ruben&background=ff3b30&color=fff&size=128" class="rounded-circle mb-3 shadow" width="80">
             
             <h5 class="fw-bold text-white mb-1">Gerhad Ruben Russel Anggoro</h5>
-            
             <p style="color: #cccccc; font-size: 0.9rem;">NIM: 21120120130075</p>
             
             <hr class="border-secondary">
